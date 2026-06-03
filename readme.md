@@ -1,4 +1,6 @@
 # Agentic Research Assistant
+This is my attempt on making a agentic deep-research system over a corpus of recent LLM-agent papers, then
+measure how much each architectural component actually contributes to answer quality. Currently I have done this with ~200 papers because my device currently doesn't have the computational power of handling more than this. In the near future i would add more papers and update it accordingly.
 
 ## Overview
 
@@ -51,7 +53,7 @@ embeddings/
 7. The LLM generates an answer using retrieved evidence.
 8. A reflector reviews the answer before returning it.
 
-## Running the System
+## Setup
 
 Install dependencies:
 
@@ -86,7 +88,8 @@ The system is evaluated using four configurations:
 * No Reflector
 * Full Agent
 
-The goal is to understand the contribution of each agentic component to overall answer quality.
+From what i have understood among all evaluated systems, the Full Agent generated the most detailed and comprehensive responses, demonstrating the value of combining structured planning with answer refinement.
+
 
 ## Future Improvements
 
