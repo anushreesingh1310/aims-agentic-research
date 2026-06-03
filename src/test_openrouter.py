@@ -1,9 +1,4 @@
-"""
-Purpose:
-Verify OpenRouter API connectivity.
 
-Author: Shivansh Singh
-"""
 
 import os
 import requests

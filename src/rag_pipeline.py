@@ -1,10 +1,4 @@
-"""
-Purpose:
-Research Assistant using RAG + Planner + Reflector + Memory
 
-Author:
-Shivansh Singh
-"""
 
 import json
 import os

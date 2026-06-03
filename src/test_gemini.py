@@ -1,10 +1,4 @@
-"""
-Purpose:
-Verify Gemini API connectivity before integrating
-it into the research assistant pipeline.
 
-Author: Shivansh Singh
-"""
 
 import os
 

@@ -1,9 +1,3 @@
-"""
-Purpose:
-Download AI Agent research papers from arXiv
-
-Author: Shivansh Singh
-"""
 
 import os
 import requests
@@ -15,16 +9,63 @@ os.makedirs("../papers", exist_ok=True)
 
 
 queries = [
+
+    # Agentic AI
     "LLM agents",
-    "Agentic RAG",
     "AI agents",
-    "ReAct",
-    "Reflexion",
-    "Tool use language models",
     "Autonomous agents",
-    "Multi-agent systems",
+    "Agentic AI",
+    "Agent workflows",
+
+    # RAG
+    "Retrieval Augmented Generation",
+    "Agentic RAG",
+    "Graph RAG",
+    "Hybrid RAG",
+    "Long context RAG",
+
+    # Planning
+    "Planning agents",
+    "Task decomposition",
     "Reasoning agents",
-    "Planning agents"
+    "Hierarchical planning",
+
+    # Reflection
+    "Reflexion",
+    "Self reflection LLM",
+    "Self correction language models",
+
+    # Memory
+    "Agent memory",
+    "Long term memory agents",
+    "Memory augmented agents",
+    "Mem0",
+
+    # Tool Use
+    "Tool use language models",
+    "Function calling LLM",
+    "Tool augmented language models",
+
+    # Multi Agent
+    "Multi-agent systems",
+    "Collaborative agents",
+    "Agent communication",
+
+    # Evaluation
+    "Agent evaluation",
+    "Benchmarking AI agents",
+
+    # Knowledge Graphs
+    "Knowledge graph RAG",
+    "Graph reasoning LLM",
+
+    # Long Context
+    "Long context language models",
+    "Context engineering",
+
+    # Research Assistants
+    "Research agents",
+    "Scientific discovery agents"
 ]
 
 
@@ -37,7 +78,7 @@ for query in queries:
 
     search = arxiv.Search(
         query=query,
-        max_results=40,
+        max_results=80,
         sort_by=arxiv.SortCriterion.SubmittedDate
     )
 
