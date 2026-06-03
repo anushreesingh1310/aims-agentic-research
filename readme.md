@@ -1,44 +1,57 @@
-# Agentic Research System
+# Agentic Research Assistant
 
 ## Overview
 
-This project implements an Agentic Research System capable of answering questions from research papers and evaluating response quality against benchmark datasets.
+This project implements a research assistant that can answer questions using information retrieved from a collection of AI research papers. The system combines Retrieval-Augmented Generation (RAG) with agentic components such as planning and reflection to improve answer quality.
 
-The system combines document retrieval, large language models, and automated evaluation pipelines to assess research-oriented question answering performance.
-
----
+The motivation behind the project was to explore whether adding simple agentic workflows on top of a standard RAG pipeline can lead to better research-oriented responses.
 
 ## Features
 
-- Research paper ingestion
-- Question-answering pipeline
-- Retrieval-augmented generation
-- Automated evaluation
-- Benchmark comparison
+* Automated collection of research papers from arXiv
+* PDF text extraction
+* Document chunking
+* Semantic retrieval using embeddings
+* Question planning before retrieval
+* Reflection-based answer improvement
+* Comparison against baseline systems
+* Automated evaluation pipeline
 
----
-
-## Repository Structure
+## Project Structure
 
 ```text
-.
-├── papers/
-├── questions.json
-├── src/
-├── evaluation/
-├── requirements.txt
-└── README.md
+src/
+├── download_papers.py
+├── extract_text.py
+├── chunk_text.py
+├── create_embeddings.py
+├── baseline.py
+├── no_planner.py
+├── no_reflector.py
+└── rag_pipeline.py
+
+eval/
+├── questions.jsonl
+├── run_eval.py
+└── predictions/
+
+papers/
+chunks/
+embeddings/
 ```
 
----
+## Pipeline
 
-## Installation
+1. Research papers are downloaded from arXiv.
+2. PDFs are converted into text.
+3. Text is divided into smaller chunks.
+4. Embeddings are generated using Sentence Transformers.
+5. Relevant chunks are retrieved for a user query.
+6. A planner creates a research plan.
+7. The LLM generates an answer using retrieved evidence.
+8. A reflector reviews the answer before returning it.
 
-Clone the repository:
-
-```bash
-git clone <repository-url>
-```
+## Running the System
 
 Install dependencies:
 
@@ -46,44 +59,42 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
----
+Run the full agent:
 
-## Usage
+```bash
+python src/rag_pipeline.py
+```
+
+Run the baseline:
+
+```bash
+python src/baseline.py
+```
 
 Run evaluation:
 
 ```bash
-python evaluation.py
+python eval/run_eval.py
 ```
-
----
-
-## Dataset
-
-Questions are stored in:
-
-```text
-questions.json
-```
-
-Research papers are stored in the designated papers directory.
-
----
 
 ## Evaluation
 
-The system evaluates generated answers against benchmark responses using automated metrics.
+The system is evaluated using four configurations:
 
----
+* Baseline
+* No Planner
+* No Reflector
+* Full Agent
+
+The goal is to understand the contribution of each agentic component to overall answer quality.
 
 ## Future Improvements
 
-- Additional research papers
-- Better retrieval methods
-- Improved answer generation
-- Expanded benchmark datasets
-
----
+* Larger paper corpus
+* Hybrid retrieval
+* Reranking models
+* Persistent memory
+* Faster vector search
 
 ## Author
 

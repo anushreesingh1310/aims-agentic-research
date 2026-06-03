@@ -6,11 +6,8 @@ QUESTIONS_FILE = "eval/questions.jsonl"
 
 CONFIGS = {
     "baseline": "src/baseline.py",
-    "no_planner": "src/no_planner.py",
-    "no_reflector": "src/no_reflector.py",
     "full_agent": "src/rag_pipeline.py"
 }
-
 
 def load_questions():
 
